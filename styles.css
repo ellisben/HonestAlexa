@@ -1,0 +1,335 @@
+/* ########## COLOURS AND FONT ########## */
+:root {
+  --bg: #ffffff;
+  --ink: #17252c;
+  --grey: #7d939d;
+  --blue: #2e80a7;
+  --red: #d12f2f;
+  --green: #4a9d55;
+  --orange: #e1a02a;
+  --mono:
+    "SF Mono", Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 12px/1.4 var(--mono);
+}
+
+/* ########## TOP BAR ########## */
+.transport {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 12px 10px;
+  display: grid;
+  gap: 8px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sq {
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  padding: 2px 14px;
+}
+.daywrap {
+  flex: 1;
+}
+#day {
+  display: block;
+  width: 100%;
+  height: 36px;
+}
+.hours {
+  display: flex;
+  justify-content: space-between;
+  color: var(--grey);
+  font-size: 10px;
+}
+.status {
+  width: 220px;
+  max-width: 50%;
+  border: 1px solid var(--ink);
+  background: var(--blue);
+  color: #fff;
+  text-align: center;
+  padding: 2px 0;
+  letter-spacing: 0.1em;
+  font-size: 11px;
+}
+.meta {
+  color: var(--grey);
+  font-size: 11px;
+}
+
+/* ########## LAYOUT ########## */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 12px 40px;
+}
+.deck {
+  display: grid;
+  grid-template-columns: 130px 130px 1fr;
+  border: 1px solid var(--ink);
+}
+
+/* ########## PANEL HEADERS ########## */
+.head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+}
+.num {
+  width: 18px;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  text-align: center;
+  font-size: 11px;
+}
+.num.on {
+  background: var(--blue);
+  color: #fff;
+}
+.name {
+  flex: 1;
+  border: 1px solid var(--ink);
+  padding: 0 6px;
+  text-align: center;
+  font-size: 11px;
+}
+.sub {
+  margin-left: auto;
+  color: var(--grey);
+  font-size: 10px;
+}
+
+/* ########## MIXER STRIPS (mic and light meters) ########## */
+.strip {
+  display: flex;
+  flex-direction: column;
+  height: 400px;
+  border-right: 1px solid var(--ink);
+}
+.lane {
+  position: relative;
+  flex: 1;
+  margin: 8px 14px 6px 6px;
+}
+.line {
+  position: absolute;
+  left: 18px;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--ink);
+}
+.cap {
+  position: absolute;
+  left: 4px;
+  width: 30px;
+  height: 12px;
+  background: #f4f9fb;
+  border: 1px solid var(--ink);
+  transform: translateY(50%);
+}
+.meter {
+  position: absolute;
+  left: 46px;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  border: 1px solid var(--ink);
+}
+.fill,
+.hot {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+.fill {
+  bottom: 0;
+  background: var(--green);
+}
+.hot {
+  bottom: 80%;
+  background: var(--orange);
+}
+.tick {
+  position: absolute;
+  left: -6px;
+  right: 0;
+  border-top: 1px solid var(--ink);
+}
+.read {
+  text-align: center;
+  color: var(--grey);
+  font-size: 10px;
+  padding: 0 0 8px;
+}
+
+/* ########## GRAPHS ########## */
+.graphs {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.graphs .panel:first-child {
+  border-bottom: 1px solid var(--ink);
+}
+.grow {
+  flex: 1;
+}
+.sq {
+  margin-left: auto;
+  padding: 0 8px;
+  font-size: 10px;
+  cursor: pointer;
+}
+.sq[aria-pressed="true"] {
+  background: var(--blue);
+  color: #fff;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 110px;
+}
+#chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0 8px 8px;
+}
+#chart text {
+  fill: var(--grey);
+  font: 11px var(--mono);
+}
+.day-base,
+.day-now,
+.chart-outline,
+.chart-series {
+  stroke: var(--ink);
+}
+.day-hour,
+.chart-threshold {
+  stroke: var(--grey);
+}
+.day-activation {
+  stroke: #2457d6;
+  stroke-width: 2;
+}
+.day-now {
+  stroke-width: 2;
+}
+.chart-shade {
+  fill: var(--ink);
+  opacity: 0.12;
+}
+.chart-threshold {
+  stroke-dasharray: 4 4;
+}
+.chart-outline {
+  fill: none;
+}
+.chart-series {
+  fill: none;
+  stroke-width: 1.5;
+}
+
+/* ########## FEED LOGS ########## */
+.logs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+.logs .panel {
+  border: 1px solid var(--ink);
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 8px 8px;
+  max-height: 280px;
+  overflow: auto;
+}
+li {
+  display: flex;
+  gap: 10px;
+  padding: 4px 0;
+  border-top: 1px solid rgba(23, 37, 44, 0.15);
+}
+li time {
+  flex: none;
+  color: var(--grey);
+  font-variant-numeric: tabular-nums;
+}
+li.none {
+  color: var(--grey);
+}
+
+/* ########## MOBILE LAYOUT ########## */
+@media (max-width: 760px) {
+  .deck {
+    grid-template-columns: 1fr 1fr;
+  }
+  .graphs {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--ink);
+  }
+  .strip:nth-child(2) {
+    border-right: 0;
+  }
+  .logs {
+    grid-template-columns: 1fr;
+  }
+  .status {
+    width: auto;
+    max-width: none;
+    flex: 1;
+  }
+}
+
+/* ########## PROFILE PANEL ########## */
+.profile {
+  border: 1px solid var(--ink);
+  margin-top: 12px;
+}
+.buyers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 8px 8px;
+}
+.buyers .sq {
+  margin-left: 0;
+  padding: 2px 10px;
+}
+.why {
+  margin-left: auto;
+  color: var(--grey);
+  font-size: 10px;
+  text-align: right;
+}
+.note {
+  margin: 0;
+  padding: 0 8px 8px;
+  color: var(--grey);
+  font-size: 10px;
+}
+.flag {
+  margin-left: 8px;
+  padding: 0 4px;
+  border: 1px solid var(--orange);
+  color: var(--orange);
+  font-size: 9px;
+}

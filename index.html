@@ -1,0 +1,160 @@
+<!---------------- INDEX ---------------->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Honest Alexa</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!---------- TOP BAR - day timeline and status ------------>
+
+    <header class="transport">
+      <div class="row">
+        <div class="daywrap">
+          <svg
+            id="day"
+            viewBox="0 0 1000 40"
+            preserveAspectRatio="none"
+            role="img"
+            aria-label="Activations through the day"
+          ></svg>
+          <div class="hours">
+            <span>00:00</span><span>06:00</span><span>12:00</span
+            ><span>18:00</span><span>24:00</span>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="status" id="status">CONNECTING</div>
+        <span class="meta" id="meta"></span>
+      </div>
+    </header>
+
+    <main>
+      <!------------  MIXER - meters and graphs ----------->
+    <div class="deck">
+        <section class="strip">
+          <div class="head">
+            <span class="num on">1</span><span class="name">MIC</span>
+          </div>
+          <div class="lane">
+            <div class="line"></div>
+            <div class="cap" id="micGate" title="Silence gate"></div>
+            <div class="meter">
+              <div class="fill" id="micFill"></div>
+              <div class="hot" id="micHot"></div>
+              <div class="tick" id="micPeak"></div>
+            </div>
+          </div>
+          <div class="read" id="micDb">-- dB</div>
+        </section>
+
+        <section class="strip">
+          <div class="head">
+            <span class="num">2</span><span class="name">LIGHT</span>
+          </div>
+          <div class="lane">
+            <div class="line"></div>
+            <div class="cap" id="ltGate" title="Lights on/off threshold"></div>
+            <div class="meter">
+              <div class="fill" id="ltFill"></div>
+              <div class="tick" id="ltMax"></div>
+              <div class="tick" id="ltMin"></div>
+            </div>
+          </div>
+          <div class="read" id="ltVal">--</div>
+        </section>
+
+        <div class="graphs">
+          <section class="panel">
+            <div class="head"><span class="name">MIC INPUT</span></div>
+            <canvas id="hist"></canvas>
+          </section>
+          <section class="panel grow">
+            <div class="head">
+              <span class="name">LIGHT INTENSITY LOG</span
+              >
+            </div>
+            <svg
+              id="chart"
+              viewBox="0 0 900 220"
+              role="img"
+              aria-label="Light level over time"
+            ></svg>
+          </section>
+        </div>
+      </div>
+
+      <!------------  FEED LOGS ------------>
+    <div class="logs">
+        <section class="panel">
+          <div class="head">
+            <span class="name">FEED LOG</span
+            ><span class="sub">NO WAKE WORD</span>
+          </div>
+          <ul id="log"></ul>
+        </section>
+        <section class="panel">
+          <div class="head">
+            <span class="name">INTENDED FEED LOG</span
+            ><span class="sub">WAKE WORD</span>
+          </div>
+          <ul id="wake"></ul>
+        </section>
+      </div>
+      <!------------  PROFILE ------------->
+    <section class="panel profile">
+        <div class="head">
+          <span class="name">PROFILE</span>
+        </div>
+        <div class="buyers" id="buyers">
+          <button class="sq" data-b="ads" aria-pressed="true">
+            ADVERTISER
+          </button>
+          <button class="sq" data-b="insurer" aria-pressed="false">
+            INSURER
+          </button>
+          <button class="sq" data-b="employer" aria-pressed="false">
+            EMPLOYER
+          </button>
+          <button class="sq" data-b="burglar" aria-pressed="false">
+            BURGLAR
+          </button>
+        </div>
+        <ul id="inf"></ul>
+        <p class="note" id="note">Possible assumptions based on your data</p>
+      </section>
+    </main>
+    <template id="log-entry-template">
+      <li><time></time><span></span></li>
+    </template>
+    <template id="empty-list-template">
+      <li class="none"></li>
+    </template>
+    <template id="profile-entry-template">
+      <li><span class="profile-text"></span><span class="why"></span></li>
+    </template>
+    <template id="profile-flag-template">
+      <span class="flag">SENSITIVE</span>
+    </template>
+    <template id="svg-line-template">
+      <svg xmlns="http://www.w3.org/2000/svg"><line /></svg>
+    </template>
+    <template id="svg-rect-template">
+      <svg xmlns="http://www.w3.org/2000/svg"><rect /></svg>
+    </template>
+    <template id="svg-polyline-template">
+      <svg xmlns="http://www.w3.org/2000/svg"><polyline /></svg>
+    </template>
+    <template id="svg-text-template">
+      <svg xmlns="http://www.w3.org/2000/svg"><text /></svg>
+    </template>
+    <!------------  SCRIPTS ------------>
+    <script src="scripts/graph.js"></script>
+    <script src="scripts/profile.js"></script>
+    <script src="scripts/scripts.js"></script>
+  </body>
+</html>
