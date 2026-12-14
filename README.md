@@ -69,6 +69,8 @@ This will display how voice-activated devices can collect data even without the 
 
 If the server isn't running, the dashboard shows fake data so you can see a demo of the frontend working.
 
+https://youtu.be/rcs6rKxmQH8
+
 ## Documentation
 
 Coming soon...
